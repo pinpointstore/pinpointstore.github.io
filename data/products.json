@@ -1,0 +1,218 @@
+[
+ {
+  "id": "pp001",
+  "name": "Cloud Linen Duvet Set",
+  "cat": "home",
+  "price": 39,
+  "blurb": "Washed-cotton feel, fits queen beds. Pillowcases included.",
+  "loc": "B1",
+  "stock": 43
+ },
+ {
+  "id": "pp002",
+  "name": "Brass-Look Table Lamp",
+  "cat": "home",
+  "price": 29,
+  "blurb": "Warm glow, linen shade, inline switch.",
+  "loc": "B2",
+  "stock": 46
+ },
+ {
+  "id": "pp003",
+  "name": "Stackable Storage Crates (4)",
+  "cat": "home",
+  "price": 24,
+  "blurb": "Fold flat when empty. Holds 20kg each.",
+  "loc": "B3",
+  "stock": 49
+ },
+ {
+  "id": "pp004",
+  "name": "Ceramic Planter Trio",
+  "cat": "home",
+  "price": 18,
+  "blurb": "Drainage plugs, matte glaze, three sizes.",
+  "loc": "B4",
+  "stock": 52
+ },
+ {
+  "id": "pp005",
+  "name": "Nonstick Fry Pan 28cm",
+  "cat": "kitchen",
+  "price": 22,
+  "blurb": "PFOA-free coating, cool-touch handle.",
+  "loc": "C1",
+  "stock": 55
+ },
+ {
+  "id": "pp006",
+  "name": "Glass Meal-Prep Set (10pc)",
+  "cat": "kitchen",
+  "price": 26,
+  "blurb": "Oven, freezer and dishwasher safe.",
+  "loc": "C2",
+  "stock": 58
+ },
+ {
+  "id": "pp007",
+  "name": "Pour-Over Coffee Kit",
+  "cat": "kitchen",
+  "price": 32,
+  "blurb": "Dripper, carafe and 100 filters.",
+  "loc": "C3",
+  "stock": 61
+ },
+ {
+  "id": "pp008",
+  "name": "Bamboo Knife Block Set",
+  "cat": "kitchen",
+  "price": 35,
+  "blurb": "Six stainless blades, self-sharpening block.",
+  "loc": "C4",
+  "stock": 64
+ },
+ {
+  "id": "pp009",
+  "name": "Wooden Block Town (60pc)",
+  "cat": "kids",
+  "price": 20,
+  "blurb": "Chunky beechwood blocks in a canvas bag.",
+  "loc": "D1",
+  "stock": 67
+ },
+ {
+  "id": "pp010",
+  "name": "Dino Pyjama Set",
+  "cat": "kids",
+  "price": 14,
+  "blurb": "Soft cotton, glow-in-the-dark prints. Sizes 2-8.",
+  "loc": "D2",
+  "stock": 70
+ },
+ {
+  "id": "pp011",
+  "name": "Mini Art Easel",
+  "cat": "kids",
+  "price": 30,
+  "blurb": "Chalkboard one side, whiteboard the other.",
+  "loc": "D3",
+  "stock": 73
+ },
+ {
+  "id": "pp012",
+  "name": "Rainbow Stacking Cups",
+  "cat": "kids",
+  "price": 9,
+  "blurb": "Bath-safe, nine nesting cups.",
+  "loc": "D4",
+  "stock": 76
+ },
+ {
+  "id": "pp013",
+  "name": "Everyday Crew Tee 3-Pack",
+  "cat": "style",
+  "price": 25,
+  "blurb": "Pre-shrunk organic cotton, unisex fit.",
+  "loc": "E1",
+  "stock": 79
+ },
+ {
+  "id": "pp014",
+  "name": "Canvas Weekender Bag",
+  "cat": "style",
+  "price": 38,
+  "blurb": "Waxed canvas, zip pocket, trolley sleeve.",
+  "loc": "E2",
+  "stock": 82
+ },
+ {
+  "id": "pp015",
+  "name": "Puffer Vest",
+  "cat": "style",
+  "price": 42,
+  "blurb": "Packable, recycled fill, two zip pockets.",
+  "loc": "E3",
+  "stock": 85
+ },
+ {
+  "id": "pp016",
+  "name": "Sun Hat with Chin Strap",
+  "cat": "style",
+  "price": 12,
+  "blurb": "UPF 50+, wide brim, adjustable.",
+  "loc": "E4",
+  "stock": 88
+ },
+ {
+  "id": "pp017",
+  "name": "True-Wireless Earbuds",
+  "cat": "tech",
+  "price": 29,
+  "blurb": "24hr case battery, touch controls.",
+  "loc": "F1",
+  "stock": 91
+ },
+ {
+  "id": "pp018",
+  "name": "Fast Charge Pack 10,000mAh",
+  "cat": "tech",
+  "price": 27,
+  "blurb": "USB-C PD, charges two devices at once.",
+  "loc": "F2",
+  "stock": 94
+ },
+ {
+  "id": "pp019",
+  "name": "Smart LED Bulb 4-Pack",
+  "cat": "tech",
+  "price": 23,
+  "blurb": "Dimmable, 16m colours, voice-assistant ready.",
+  "loc": "F3",
+  "stock": 97
+ },
+ {
+  "id": "pp020",
+  "name": "Bluetooth Speaker Mini",
+  "cat": "tech",
+  "price": 19,
+  "blurb": "Splash-proof, 10hr playtime.",
+  "loc": "F4",
+  "stock": 100
+ },
+ {
+  "id": "pp021",
+  "name": "Pop-Up Beach Shelter",
+  "cat": "outdoor",
+  "price": 45,
+  "blurb": "UPF 50+, sets up in 60 seconds.",
+  "loc": "G1",
+  "stock": 103
+ },
+ {
+  "id": "pp022",
+  "name": "Insulated Drink Bottle 1L",
+  "cat": "outdoor",
+  "price": 16,
+  "blurb": "Cold 24hr, hot 12hr. Leak-proof lid.",
+  "loc": "G2",
+  "stock": 106
+ },
+ {
+  "id": "pp023",
+  "name": "Folding Camp Chair",
+  "cat": "outdoor",
+  "price": 21,
+  "blurb": "Cup holder, carry bag, 120kg rating.",
+  "loc": "G3",
+  "stock": 109
+ },
+ {
+  "id": "pp024",
+  "name": "Garden Tool Starter Kit",
+  "cat": "outdoor",
+  "price": 28,
+  "blurb": "Trowel, fork, pruner and gloves.",
+  "loc": "G4",
+  "stock": 112
+ }
+]
