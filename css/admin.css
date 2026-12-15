@@ -29,3 +29,5 @@ tr.row:hover{background:var(--soft)}
 .note{color:var(--mute);font-size:13px;margin:8px 0 0}
 .err{color:#b3170a;font-weight:600}
 @media(max-width:700px){table{font-size:13px}th:nth-child(3),td:nth-child(3){display:none}}
+
+
