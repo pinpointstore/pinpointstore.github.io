@@ -1,5 +1,15 @@
 [
- {
+  { 
+    "id": "pp000", 
+    "name": "air", 
+    "cat": "air", 
+    "price": 1000000,
+    "blurb": "Its air!!",
+    "loc": "G5",
+    "stock": 1000000
+    }
+ 
+    {
   "id": "pp001",
   "name": "Cloud Linen Duvet Set",
   "cat": "home",

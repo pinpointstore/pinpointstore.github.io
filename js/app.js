@@ -5,7 +5,7 @@
   const money = n => "$" + n.toFixed(2);
   const price = n => Number.isInteger(n) ? "$" + n : money(n);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const CATS = [["home", "Home"], ["kitchen", "Kitchen"], ["kids", "Kids"], ["style", "Clothing"], ["tech", "Tech"], ["outdoor", "Outdoor"]];
+  const CATS = [["air", "Air"], ["home", "Home"], ["kitchen", "Kitchen"], ["kids", "Kids"], ["style", "Clothing"], ["tech", "Tech"], ["outdoor", "Outdoor"]];
   const catName = k => (CATS.find(c => c[0] === k) || [, "Products"])[1];
   const ICON = {
     home: '<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/>',
