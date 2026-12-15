@@ -167,3 +167,4 @@ input:not([type=search]):focus{outline:none;border-color:var(--blue);box-shadow:
 }
 
 .btn:disabled{background:#b9b9bd;color:#fff;cursor:not-allowed}
+
