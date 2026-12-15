@@ -1,0 +1,31 @@
+.adm-title{font-size:18px}
+.link-btn{background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;color:var(--mute)}
+.login{max-width:380px;margin:60px auto;display:grid;gap:12px}
+.login h1{font-size:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--soft);border-radius:6px;padding:14px 16px}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabs button{border:0;background:none;font:600 15px inherit;padding:10px 16px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{border-bottom-color:var(--red)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar select,.bar input{font:inherit;padding:7px 10px;border:1px solid #9a9aa0;border-radius:4px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row:hover{background:var(--soft)}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#eee}
+.badge.Paid,.badge.Delivered{background:#d9f0e2;color:#10603a}
+.badge.Awaiting{background:#fff0cc;color:#8a5a00}
+.badge.Packed,.badge.Shipped{background:#dce8fb;color:#1d4ea0}
+.badge.Cancelled,.badge.Payment{background:#fbdcd9;color:#a32218}
+.detail td{background:var(--soft)}
+.detail ul{margin:0 0 8px;padding-left:18px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stk{width:90px}
+.low{background:#fff7e0}
+.zero{background:#fdeceb}
+.note{color:var(--mute);font-size:13px;margin:8px 0 0}
+.err{color:#b3170a;font-weight:600}
+@media(max-width:700px){table{font-size:13px}th:nth-child(3),td:nth-child(3){display:none}}

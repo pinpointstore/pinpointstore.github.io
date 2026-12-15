@@ -25,13 +25,16 @@
   // Product photo slot: uses assets/products/<id>.jpg if present, else a neutral placeholder icon.
   const ph = p => `<span class="ph">${icon(p.cat, 56)}<img src="assets/products/${p.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></span>`;
 
+  const stockNote = p => p.stock <= 0 ? '<div class="stock out">Out of stock</div>' : p.stock <= 5 ? `<div class="stock low">Only ${p.stock} left</div>` : "";
   const card = p => `
     <article class="card">
       <a href="#/product/${p.id}" aria-label="${esc(p.name)}">${ph(p)}</a>
       <h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3>
       <div class="price">${price(p.price)}</div>
-      <button class="btn small" data-add="${p.id}">Add to cart</button>
+      ${stockNote(p)}
+      <button class="btn small" data-add="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>${p.stock <= 0 ? "Out of stock" : "Add to cart"}</button>
     </article>`;
+  const rail = (title, href, list) => list.length ? `<section class="wrap"><div class="head"><h2>${title}</h2><a href="${href}">View all</a></div><div class="grid">${list.map(card).join("")}</div></section>` : "";
 
   function renderNav() {
     $("#catNav").innerHTML = `<a href="#/shop">All products</a>` + CATS.map(([k, v]) => `<a href="#/shop?cat=${k}">${v}</a>`).join("") + `<a class="sale" href="#/shop?sort=low">Under $20</a>`;
@@ -59,24 +62,37 @@
   const closeCart = () => { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("show"); $("#drawer").setAttribute("aria-hidden", "true"); };
 
   function add(id, n = 1) {
-    const l = cart.find(i => i.id === id);
-    if (l) l.qty = Math.min(20, l.qty + n); else cart.push({ id, qty: n });
-    saveCart(); toast(`Added to cart: ${byId[id].name}`);
+    const p = byId[id], l = cart.find(i => i.id === id), have = l ? l.qty : 0;
+    if (!p || p.stock <= 0) { toast("Sorry, that item is out of stock."); return; }
+    if (have + n > Math.min(20, p.stock)) { toast(`Only ${Math.min(20, p.stock)} available.`); return; }
+    if (l) l.qty += n; else cart.push({ id, qty: n });
+    saveCart(); toast(`Added to cart: ${p.name}`);
   }
 
   function home() {
-    const feat = ["pp005", "pp009", "pp017", "pp021", "pp014", "pp006", "pp022", "pp002"].map(i => byId[i]).filter(Boolean);
-    const cheap = P.filter(p => p.price < 20).slice(0, 4);
+    const ok = P.filter(p => p.stock > 0);
+    const by = c => ok.filter(p => p.cat === c);
+    const feat = ["pp005", "pp009", "pp017", "pp021", "pp014", "pp006", "pp022", "pp002"].map(i => byId[i]).filter(p => p && p.stock > 0).slice(0, 5);
+    const cheap = ok.filter(p => p.price < 20).sort((a, b) => a.price - b.price).slice(0, 5);
+    const last = ok.filter(p => p.stock <= 5).slice(0, 5);
     app.innerHTML = `
     <section class="banner"><div class="wrap">
       <div><h1>Summer outdoors, from $16</h1>
       <p>Shade, chairs, drink bottles and garden gear. Free delivery when you spend $${cfg.FREE_DELIVERY_OVER} or more.</p>
       <a class="btn" href="#/shop?cat=outdoor">Shop outdoor</a><a class="btn" href="#/shop?sort=low">Under $20</a></div>
     </div></section>
+    <section class="wrap promos">
+      <a class="promo p-dark" href="#/shop?cat=kitchen"><span>Kitchen</span><b>Everyday cookware and prep</b><i>Shop kitchen</i></a>
+      <a class="promo p-light" href="#/shop?cat=kids"><span>Kids</span><b>Toys, blocks and pyjamas</b><i>Shop kids</i></a>
+      <a class="promo p-line" href="#/shop?cat=tech"><span>Tech</span><b>Chargers, speakers, earbuds</b><i>Shop tech</i></a>
+    </section>
     <section class="wrap"><div class="head"><h2>Shop by category</h2></div>
       <div class="catrow">${CATS.map(([k, v]) => `<a href="#/shop?cat=${k}">${icon(k)}${v}</a>`).join("")}</div></section>
-    <section class="wrap"><div class="head"><h2>Featured products</h2><a href="#/shop">View all</a></div><div class="grid">${feat.map(card).join("")}</div></section>
-    <section class="wrap"><div class="head"><h2>Under $20</h2><a href="#/shop?sort=low">View all</a></div><div class="grid">${cheap.map(card).join("")}</div></section>
+    ${rail("Featured products", "#/shop", feat)}
+    ${rail("Last few left", "#/shop", last)}
+    ${rail("Under $20", "#/shop?sort=low", cheap)}
+    ${rail("Kitchen", "#/shop?cat=kitchen", by("kitchen").slice(0, 5))}
+    ${rail("Home", "#/shop?cat=home", by("home").slice(0, 5))}
     <section class="wrap"><div class="facts">
       <div><h3>Delivery</h3><p>Free over $${cfg.FREE_DELIVERY_OVER}, otherwise $${cfg.DELIVERY_FEE.toFixed(2)}.</p></div>
       <div><h3>Returns</h3><p>60 days with your receipt.</p></div>
@@ -107,7 +123,8 @@
         <h1>${esc(p.name)}</h1>
         <div class="price">${price(p.price)}</div>
         <p>${esc(p.blurb)}</p>
-        <div class="buy"><button class="btn" data-add="${p.id}">Add to cart</button><button class="btn ghost" data-buy="${p.id}">Buy now</button></div>
+        ${stockNote(p)}
+        <div class="buy"><button class="btn" data-add="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>${p.stock <= 0 ? "Out of stock" : "Add to cart"}</button>${p.stock > 0 ? `<button class="btn ghost" data-buy="${p.id}">Buy now</button>` : ""}</div>
         <div class="spec"><div><span>Product code</span><b class="mono">${p.id.toUpperCase()}</b></div><div><span>In-store location</span><b>Aisle ${p.loc}</b></div><div><span>Delivery</span><b>Free over $${cfg.FREE_DELIVERY_OVER}</b></div><div><span>Returns</span><b>60 days</b></div></div>
       </div></section>
       <section class="wrap"><div class="head"><h2>More in ${catName(p.cat)}</h2></div><div class="grid">${more.map(card).join("")}</div></section>`;
@@ -205,7 +222,7 @@
     const line = id => cart.find(i => i.id === id);
     if (t.dataset.add) add(t.dataset.add);
     else if (t.dataset.buy) { add(t.dataset.buy); location.hash = "#/checkout"; }
-    else if (t.dataset.inc) { const l = line(t.dataset.inc); l.qty = Math.min(20, l.qty + 1); saveCart(); }
+    else if (t.dataset.inc) { const l = line(t.dataset.inc); const cap = Math.min(20, byId[l.id].stock); if (l.qty >= cap) toast(`Only ${cap} available.`); else { l.qty++; saveCart(); } }
     else if (t.dataset.dec) { const l = line(t.dataset.dec); l.qty--; if (l.qty < 1) cart = cart.filter(i => i !== l); saveCart(); }
     else if (t.dataset.rm) { cart = cart.filter(i => i.id !== t.dataset.rm); saveCart(); }
     else if (t.hasAttribute("data-close")) closeCart();
@@ -219,7 +236,7 @@
 
   API.products().then(list => {
     P = list; byId = Object.fromEntries(P.map(p => [p.id, p]));
-    cart = cart.filter(i => byId[i.id]);
+    cart = cart.filter(i => byId[i.id] && byId[i.id].stock > 0).map(i => ({ ...i, qty: Math.min(i.qty, byId[i.id].stock, 20) }));
     renderNav(); renderCartBits(); route();
   }).catch(() => { app.innerHTML = `<section class="wrap"><p class="empty">Couldn't load products. Please refresh.</p></section>`; });
 })();
